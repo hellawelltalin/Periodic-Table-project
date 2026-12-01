@@ -1,0 +1,62 @@
+.cell {
+  background: var(--cat-default);
+  color: var(--cell-text);
+}
+
+.cell[data-category="alkali metal"] { background: var(--cat-alkali-metal); }
+.cell[data-category="alkaline earth metal"] { background: var(--cat-alkaline-earth-metal); }
+.cell[data-category="transition metal"] { background: var(--cat-transition-metal); }
+.cell[data-category="post-transition metal"] { background: var(--cat-post-transition-metal); }
+.cell[data-category="metalloid"] { background: var(--cat-metalloid); }
+.cell[data-category="diatomic nonmetal"] { background: var(--cat-diatomic-nonmetal); }
+.cell[data-category="polyatomic nonmetal"] { background: var(--cat-polyatomic-nonmetal); }
+.cell[data-category="noble gas"] { background: var(--cat-noble-gas); }
+.cell[data-category="lanthanide"] { background: var(--cat-lanthanide); }
+.cell[data-category="actinide"] { background: var(--cat-actinide); }
+
+.cell[data-category^="unknown"] { background: var(--cat-unknown); }
+
+ol {
+  all: unset;
+  container-type: inline-size;
+  display: grid;
+  font-size: 2cqi;
+  gap: 1px;
+  grid-template-columns: repeat(18, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+ 
+}
+
+li {
+  aspect-ratio: 1/1;
+  background: #EEEEEE;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: .25ch;
+  transition: scale .125s ease-in;
+  &::before {
+    content: counter(element);
+  }
+  &::after {
+    content: attr(data-mass);
+    grid-area: 1 / 2 / 2 / 2;
+    justify-self: end;
+  }
+  &::before, &::after {
+    font-size: .33em;
+  }
+}
+
+/* This code pushes Helium to last common, and moeves Boron and aluminum to column 13 */
+li {
+  &:nth-of-type(2) { grid-column: 18;}
+}
+
+li {
+  &:nth-of-type(5), & &:nth-of-type(13) { grid-column: 13;}
+}
+
+.periodicTable {
+  width: 1200px;
+}
