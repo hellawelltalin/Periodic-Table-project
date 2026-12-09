@@ -1,7 +1,100 @@
+
+.periodicTable {
+  width: 1200px;
+  container-type: inline-size;
+}
+
+.periodicTable ol {
+  all: unset;
+  display: grid;
+  font-size: 2cqi;
+  gap: 1px;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-rows: repeat(10, 1fr);
+}
+
 .cell {
+  aspect-ratio: 1 / 1;
   background: var(--cat-default);
   color: var(--cell-text);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  padding: 0.25ch;
 }
+
+.cell .number {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 0.33em;
+}
+
+.cell .mass {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  font-size: 0.3em;
+}
+
+.cell .symbol {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  font-weight: 700;
+}
+
+.cell .name {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: center;
+  font-size: 0.3em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+
+body:has(#alk:checked) li:not([data-category="alkaline earth metal"]) {
+    opacity: 0.2;
+}
+
+body:has(#ptm:checked) li:not([data-category="post-transition metal"]) {
+    opacity: 0.2;
+}
+
+body:has(#dnm:checked) li:not([data-category="diatomic nonmetal"]) {
+    opacity: 0.2;
+}
+
+body:has(#ng:checked) li:not([data-category="noble gas"]) {
+    opacity: 0.2;
+}
+
+body:has(#act:checked) li:not([data-category="actinide"]) {
+    opacity: 0.2;
+}
+
+body:has(#aki:checked) li:not([data-category="alkali metal"]) {
+    opacity: 0.2;
+}
+
+body:has(#tm:checked) li:not([data-category="transition metal"]) {
+    opacity: 0.2;
+}
+
+body:has(#mtl:checked) li:not([data-category="metalloid"]) {
+    opacity: 0.2;
+}
+
+body:has(#ltn:checked) li:not([data-category="lanthanide"]) {
+    opacity: 0.2;
+}
+
+body:has(#hsb:checked) li:not([data-category="heisenberg"]) {
+    opacity: 0.2;
+}
+
+
 
 .cell[data-category="alkali metal"] { background: var(--cat-alkali-metal); }
 .cell[data-category="alkaline earth metal"] { background: var(--cat-alkaline-earth-metal); }
@@ -13,50 +106,4 @@
 .cell[data-category="noble gas"] { background: var(--cat-noble-gas); }
 .cell[data-category="lanthanide"] { background: var(--cat-lanthanide); }
 .cell[data-category="actinide"] { background: var(--cat-actinide); }
-
 .cell[data-category^="unknown"] { background: var(--cat-unknown); }
-
-ol {
-  all: unset;
-  container-type: inline-size;
-  display: grid;
-  font-size: 2cqi;
-  gap: 1px;
-  grid-template-columns: repeat(18, 1fr);
-  grid-template-rows: repeat(10, 1fr);
- 
-}
-
-li {
-  aspect-ratio: 1/1;
-  background: #EEEEEE;
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr;
-  padding: .25ch;
-  transition: scale .125s ease-in;
-  &::before {
-    content: counter(element);
-  }
-  &::after {
-    content: attr(data-mass);
-    grid-area: 1 / 2 / 2 / 2;
-    justify-self: end;
-  }
-  &::before, &::after {
-    font-size: .33em;
-  }
-}
-
-/* This code pushes Helium to last common, and moeves Boron and aluminum to column 13 */
-li {
-  &:nth-of-type(2) { grid-column: 18;}
-}
-
-li {
-  &:nth-of-type(5), & &:nth-of-type(13) { grid-column: 13;}
-}
-
-.periodicTable {
-  width: 1200px;
-}
