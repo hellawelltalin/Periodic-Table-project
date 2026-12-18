@@ -4,8 +4,9 @@ import elements from './assets/data/PeriodicTableJSON.json'
 
 function App() {
    return (
-    <><section className="periodicTable">
-       <ol>
+    <>
+    <section className="periodicTable">
+       <ol >
          {elements.elements
            .filter(item => item.number <= 118)
            .map(item => (
@@ -15,11 +16,14 @@ function App() {
                data-category={item.category}
                style={{ gridColumn: item.xpos, gridRow: item.ypos }}
              >
+                <a href={`/element.html?id=${item.number}`} >
                <span className="number">{item.number}</span>
                <span className="mass">{item.atomic_mass.toFixed(3)}</span>
                <span className="symbol">{item.symbol}</span>
                <span className="name">{item.name}</span>
+                </a>
              </li>
+            
            ))}
        </ol>
      </section>
