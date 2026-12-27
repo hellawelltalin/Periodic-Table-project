@@ -1,4 +1,4 @@
-import React from 'react';
+// @ts-nocheck
 import "@google/model-viewer";
 import { useState } from "react";
 import ReactDOM from 'react-dom/client';

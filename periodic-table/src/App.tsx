@@ -1,4 +1,4 @@
-import { useState } from 'react'
+
 import './App.css'
 import elements from './assets/data/PeriodicTableJSON.json'
 
