@@ -10,7 +10,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy":"gh-pages -d dist"
+    "deploy": "gh-pages -d dist -r https://github.com/hellawelltalin/periodic-table.git"
   },
   "dependencies": {
     "@google/model-viewer": "^4.4.0",
